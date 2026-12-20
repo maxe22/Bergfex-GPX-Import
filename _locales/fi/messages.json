@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Bergfex GPX-tuonti"
+  },
+  "extDesc": {
+    "message": "Tuo useita GPX-tiedostoja Bergfexiin, asettaa lajin ja näkyvyyden ja poistaa päivämäärän nimestä."
+  },
+  "actionTitle": {
+    "message": "Bergfex GPX-tuonti – avaa ”GPX-tuonti” oikealta alhaalta bergfex-sivulla"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Bergfex GPX-importálás"
+  },
+  "extDesc": {
+    "message": "Több GPX-fájlt importál a Bergfexbe, beállítja a sportágat és a láthatóságot, és eltávolítja a dátumot a névből."
+  },
+  "actionTitle": {
+    "message": "Bergfex GPX-importálás – nyisd meg a „GPX-importálás” gombot jobb lent a bergfexen"
+  }
+}

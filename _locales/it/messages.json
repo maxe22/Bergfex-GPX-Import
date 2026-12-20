@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Importazione GPX per Bergfex"
+  },
+  "extDesc": {
+    "message": "Importa più file GPX in Bergfex, imposta sport e visibilità e rimuove la data dal nome."
+  },
+  "actionTitle": {
+    "message": "Importazione GPX per Bergfex – apri «Importa GPX» in basso a destra su bergfex"
+  }
+}

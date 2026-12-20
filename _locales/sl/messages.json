@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Uvoz GPX v Bergfex"
+  },
+  "extDesc": {
+    "message": "Uvozi več datotek GPX v Bergfex, nastavi šport in vidnost ter odstrani datum iz imena."
+  },
+  "actionTitle": {
+    "message": "Uvoz GPX v Bergfex – odprite »Uvoz GPX« spodaj desno na bergfexu"
+  }
+}
