@@ -1123,6 +1123,11 @@
     h3 .ttl { flex: 1; }
     .badge { flex: none; min-width: 30px; text-align: center; font-size: 12px; font-weight: 700; color: #1d6fb8; background: #e8f1fa; border: 1px solid #b9d4ee; border-radius: 6px; padding: 3px 6px; cursor: help; }
     button.b.sm { padding: 3px 9px; font-size: 11.5px; }
+    button.b.busy { background: #1d6fb8; color: #fff; cursor: progress; animation: bfxGlow 1s ease-in-out infinite; }
+    @keyframes bfxGlow {
+      0%, 100% { box-shadow: 0 0 3px 1px rgba(29, 111, 184, .55); }
+      50% { box-shadow: 0 0 11px 4px rgba(29, 111, 184, .85); }
+    }
     button.ico { padding: 3px 10px; font-size: 17px; line-height: 1.2; }
   </style>
   <button id="tog"><img id="logoTog" alt=""> <span data-i18n="toggle"></span></button>
@@ -1324,16 +1329,29 @@
   $('mark').addEventListener('click', async () => {
     const files = [...$('files').files];
     if (!files.length) { await log(t('pickFiles')); return; }
+    const btn = $('mark');
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.classList.add('busy');               // blau leuchten, solange die Funktion läuft
+    const started = Date.now();
     let n = 0;
-    for (const f of files) {
-      try {
-        const text = await f.text();
-        const p = processGpx(text, f.name, $('strip').checked);
-        await markImported({ title: p.title, hash: await sha256(text), sig: p.sig }, null);
-        n++;
-      } catch (e) { await log(t('error', { f: f.name, e: e.message })); }
+    try {
+      for (const f of files) {
+        try {
+          const text = await f.text();
+          const p = processGpx(text, f.name, $('strip').checked);
+          await markImported({ title: p.title, hash: await sha256(text), sig: p.sig }, null);
+          n++;
+        } catch (e) { await log(t('error', { f: f.name, e: e.message })); }
+      }
+      await log(t('marked', { n }));
+    } finally {
+      // bei sehr schnellen Läufen kurz sichtbar lassen
+      const rest = 700 - (Date.now() - started);
+      if (rest > 0) await new Promise(r => setTimeout(r, rest));
+      btn.classList.remove('busy');
+      btn.disabled = false;
     }
-    await log(t('marked', { n }));
   });
 
   $('clearHist').addEventListener('click', async () => {
